@@ -34,6 +34,8 @@ yarn add nestjs-vnpay vnpay
 pnpm install nestjs-vnpay vnpay
 ```
 
+> **Note:** NestJS 12 support requires Node.js `20.19+` or `22.12+` (due to NestJS 12 ESM + unflagged `require(esm)`).
+
 ## 💡 Usage
 
 ### Register VnpayModule

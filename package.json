@@ -21,8 +21,8 @@
     "scripts": {
         "build": "rimraf ./lib && tsc -p tsconfig.json",
         "prepublishOnly": "npm run build",
-        "test": "NODE_OPTIONS=--experimental-vm-modules jest",
-        "test:cov": "NODE_OPTIONS=--experimental-vm-modules jest --coverage",
+        "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+        "test:cov": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
         "example": "npx ts-node example/index.ts",
         "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
         "lint:fix": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --fix",
@@ -46,6 +46,9 @@
     ],
     "author": "lehuygiang28 <lehuygiang28@gmail.com>",
     "license": "MIT",
+    "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+    },
     "peerDependencies": {
         "@nestjs/common": "^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0",
         "vnpay": "^2.5.0"
