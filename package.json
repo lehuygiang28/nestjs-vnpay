@@ -5,7 +5,7 @@
         "url": "git+https://github.com/lehuygiang28/nestjs-vnpay.git"
     },
     "homepage": "https://vnpay.js.org",
-    "version": "1.1.1-0",
+    "version": "1.2.0",
     "description": "NestJS module wrapper for VNPay payment gateway integration based on the vnpay package",
     "main": "lib/index.js",
     "types": "lib/index.d.ts",
@@ -21,8 +21,8 @@
     "scripts": {
         "build": "rimraf ./lib && tsc -p tsconfig.json",
         "prepublishOnly": "npm run build",
-        "test": "jest",
-        "test:cov": "jest --coverage",
+        "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+        "test:cov": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
         "example": "npx ts-node example/index.ts",
         "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
         "lint:fix": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --fix",
@@ -46,15 +46,18 @@
     ],
     "author": "lehuygiang28 <lehuygiang28@gmail.com>",
     "license": "MIT",
+    "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+    },
     "peerDependencies": {
-        "@nestjs/common": "^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0",
+        "@nestjs/common": "^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0",
         "vnpay": "^2.5.0"
     },
     "devDependencies": {
         "@eslint/js": "^9.32.0",
-        "@nestjs/common": "^10.3.10",
-        "@nestjs/core": "^10.3.10",
-        "@nestjs/testing": "^10.3.10",
+        "@nestjs/common": "^12.0.0",
+        "@nestjs/core": "^12.0.0",
+        "@nestjs/testing": "^12.0.0",
         "@tsconfig/recommended": "^1.0.7",
         "@types/jest": "^29.5.12",
         "@types/node": "^20.14.12",
